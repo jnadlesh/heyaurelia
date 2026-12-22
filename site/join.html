@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come build with me</title>
+<meta name="description" content="Your friend is sharing a chat. Join them in Aurelia.">
+<meta name="theme-color" content="#3598EE">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:site_name" content="Aurelia">
+<meta property="og:title" content="Come build with me">
+<meta property="og:description" content="Your friend is sharing a chat. Join them in Aurelia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heyaurelia.com/join">
+<meta property="og:image" content="https://heyaurelia.com/join-card-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aurelia's little faces together, over the words Come build with me.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<!-- The four words stand after the # in the address. A browser never sends that part, and this page sends it nowhere:
+     it only puts them in the button that opens Aurelia. The policy below lets the page talk to GitHub alone, for the download. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Manrope;src:url("/simple/manrope-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#141414;color:#f2f2ee;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:28px 32px}
+header a{display:inline-flex;gap:11px;align-items:center;color:inherit;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em}
+header svg{width:26px;height:auto}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 24px 96px;text-align:center}
+.faces{width:min(420px,84vw);height:auto;overflow:visible}
+h1{margin-top:32px;font-weight:600;font-size:clamp(32px,6vw,46px);line-height:1.1;letter-spacing:-.035em}
+.words{margin-top:14px;font-size:19px;color:rgb(242 242 238/.72);overflow-wrap:anywhere}
+.buttons{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.buttons a{height:50px;padding:0 26px;border-radius:25px;display:inline-flex;align-items:center;font-weight:600;font-size:17px;text-decoration:none;transition:background-color .15s}
+.open{background:#f2f2ee;color:#141414}.open:hover{background:#fff}
+.get{background:#262626;color:#f2f2ee}.get:hover{background:#303030}
+a:focus-visible{outline:2px solid #3598EE;outline-offset:3px}
+.note{margin-top:22px;text-wrap:balance;max-width:44ch;font-size:14px;line-height:1.55;color:rgb(242 242 238/.58)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/"><svg viewBox="0 0 512 480" fill="currentColor" aria-hidden="true"><path d="M256 40 L486.940108 440 L170.55216 440 L222.513684 350 L331.055535 350 L256 220 L241.854918 244.5 L137.93187 244.5 Z"/><path d="M117.14726 280.5 L221.070309 280.5 L128.982941 440 L25.059892 440 Z"/></svg>Aurelia</a></header>
+<main>
+<svg class="faces" viewBox="0 0 680 270" role="img" aria-label="Four of Aurelia’s little faces"><g transform="translate(85 180) rotate(-7) scale(0.6356)"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#3598EE"/><g transform="scale(1.15)" fill="none" stroke="#141414" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><polyline points="0 -12 0 12" transform="translate(-7 -4)"/><polyline points="0 -12 0 12" transform="translate(51 -4)"/></g></g><g transform="translate(285 150) rotate(3) scale(0.8729)"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#A276F2"/><g transform="scale(1.35)" fill="none" stroke="#141414" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="-8 -13 8 0 -8 13" transform="translate(-31.3 0)"/><polyline points="-11 7 0 7 11 7" transform="translate(31.3 0)"/></g></g><g transform="translate(479 188) rotate(8) scale(0.5847)"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#FF681F"/><g transform="scale(1.15)" fill="none" stroke="#141414" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><polyline points="0 -12 0 12" transform="translate(-51 -6)"/><polyline points="0 -12 0 12" transform="translate(7 -6)"/></g></g><g transform="translate(614 60) rotate(17) scale(0.4407)"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#45A06A"/><g transform="scale(1.15)" fill="none" stroke="#141414" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><polyline points="0 -12 0 12" transform="translate(-53 12)"/><polyline points="0 -12 0 12" transform="translate(5 12)"/></g></g></svg>
+<h1 id="title">You’re invited to a chat</h1>
+<p class="words" id="words" hidden></p>
+<div class="buttons"><a class="open" id="open" href="#" hidden>Open in Aurelia</a><a class="get" id="get" href="https://github.com/heyaurelia/aurelia-experimental/releases/latest">Download for Windows</a></div>
+<p class="note" id="note">Open the link from your friend again to join.</p>
+<noscript><p class="note">This page needs JavaScript to open Aurelia. You can also paste the four words from the link into Aurelia’s message box.</p></noscript>
+</main>
+<script>
+(function () {
+  var byId = function (id) { return document.getElementById(id) };
+  function show() {
+    var code = location.hash.slice(1).toLowerCase();
+    var good = /^[a-z]{2,20}(-[a-z]{2,20}){3}$/.test(code);
+    byId("words").hidden = byId("open").hidden = !good;
+    if (good) {
+      byId("title").textContent = "You\u2019re invited to a chat";
+      byId("words").textContent = code.split("-").join(" ");
+      byId("open").href = "aurelia://join#" + code;
+      byId("note").textContent = "Your friend lets you in from their side. New to Aurelia? Download and install it, then come back and press Open in Aurelia.";
+    } else {
+      byId("title").textContent = "This link is missing its words";
+      byId("note").textContent = "Ask your friend to send it again. It ends in four words, like tiny-elephant-dolphin-hat.";
+    }
+  }
+  addEventListener("hashchange", show);
+  show();
+  // Sharing is in the Experimental version, so that is the one to get. Without an answer the button opens its release page.
+  var from = "https://github.com/heyaurelia/aurelia-experimental/releases/download/";
+  fetch("https://api.github.com/repos/heyaurelia/aurelia-experimental/releases/latest", { credentials: "omit" })
+    .then(function (answer) { return answer.ok ? answer.json() : null })
+    .then(function (release) {
+      var file = release && (release.assets || []).filter(function (asset) {
+        return /\.exe$/.test(asset.name) && String(asset.browser_download_url).indexOf(from) === 0;
+      })[0];
+      if (file) byId("get").href = file.browser_download_url;
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
