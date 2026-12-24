@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Be my friend in Aurelia</title>
+<meta name="description" content="Add each other once, then send files and invite each other to chats.">
+<meta name="theme-color" content="#3598EE">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:site_name" content="Aurelia">
+<meta property="og:title" content="Be my friend in Aurelia">
+<meta property="og:description" content="Add each other once, then send files and invite each other to chats.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heyaurelia.com/friend">
+<meta property="og:image" content="https://heyaurelia.com/join-card-3.gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aurelia's little faces together, over the words Come build with me.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<!-- The four words stand after the # in the address. A browser never sends that part, and this page sends it nowhere:
+     it only puts them in the button that opens Aurelia. The policy below lets the page talk to GitHub alone, for the download. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Manrope;src:url("/simple/manrope-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#141414;color:#f2f2ee;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:28px 32px}
+header a{display:inline-flex;gap:11px;align-items:center;color:inherit;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em}
+header svg{width:26px;height:auto}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 24px 96px;text-align:center}
+.faces{width:min(420px,84vw);height:auto;overflow:visible}
+h1{margin-top:32px;font-weight:600;font-size:clamp(32px,6vw,46px);line-height:1.1;letter-spacing:-.035em}
+.words{margin-top:14px;font-size:19px;color:rgb(242 242 238/.72);overflow-wrap:anywhere}
+.buttons{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.buttons a{height:50px;padding:0 26px;border-radius:25px;display:inline-flex;align-items:center;font-weight:600;font-size:17px;text-decoration:none;transition:background-color .15s}
+.open{background:#f2f2ee;color:#141414}.open:hover{background:#fff}
+.get{background:#262626;color:#f2f2ee}.get:hover{background:#303030}
+a:focus-visible{outline:2px solid #3598EE;outline-offset:3px}
+.note{margin-top:22px;text-wrap:balance;max-width:44ch;font-size:14px;line-height:1.55;color:rgb(242 242 238/.58)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/"><svg viewBox="0 0 512 480" fill="currentColor" aria-hidden="true"><path d="M256 40 L486.940108 440 L170.55216 440 L222.513684 350 L331.055535 350 L256 220 L241.854918 244.5 L137.93187 244.5 Z"/><path d="M117.14726 280.5 L221.070309 280.5 L128.982941 440 L25.059892 440 Z"/></svg>Aurelia</a></header>
+<main>
+<svg class="faces" viewBox="0 0 680 270" role="img" aria-label="Four of Aurelia’s little faces"><g transform="translate(85 180) rotate(-7) scale(0.6356)"><g class="body" data-eyes="open" data-look="22,-4"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#3598EE"/><g transform="scale(1.15)" fill="none" stroke="#141414" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><g class="look" transform="translate(22 -4)"><g transform="translate(-29 0)"><polyline class="eye" points="0 -12 0 12"/></g><g transform="translate(29 0)"><polyline class="eye" points="0 -12 0 12"/></g></g></g></g></g><g transform="translate(285 150) rotate(3) scale(0.8729)"><g class="body" data-eyes="code" data-look="0,0"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#A276F2"/><g transform="scale(1.35)" fill="none" stroke="#141414" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"><g class="look" transform="translate(0 0)"><g transform="translate(-31.3 0)"><polyline class="eye" points="-8 -13 8 0 -8 13"/></g><g transform="translate(31.3 0)"><polyline class="eye" points="-11 7 0 7 11 7"/></g></g></g></g></g><g transform="translate(479 188) rotate(8) scale(0.5847)"><g class="body" data-eyes="open" data-look="-22,-6"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#FF681F"/><g transform="scale(1.15)" fill="none" stroke="#141414" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><g class="look" transform="translate(-22 -6)"><g transform="translate(-29 0)"><polyline class="eye" points="0 -12 0 12"/></g><g transform="translate(29 0)"><polyline class="eye" points="0 -12 0 12"/></g></g></g></g></g><g transform="translate(614 60) rotate(17) scale(0.4407)"><g class="body" data-eyes="open" data-look="-24,12"><rect x="-118" y="-118" width="236" height="236" rx="54" fill="#45A06A"/><g transform="scale(1.15)" fill="none" stroke="#141414" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><g class="look" transform="translate(-24 12)"><g transform="translate(-29 0)"><polyline class="eye" points="0 -12 0 12"/></g><g transform="translate(29 0)"><polyline class="eye" points="0 -12 0 12"/></g></g></g></g></g></svg>
+<h1 id="title">Someone wants to be your friend</h1>
+<p class="words" id="words" hidden></p>
+<div class="buttons"><a class="open" id="open" href="#" hidden>Open in Aurelia</a><a class="get" id="get" href="https://github.com/heyaurelia/aurelia-experimental/releases/latest">Download for Windows</a></div>
+<p class="note" id="note">Open the link from your friend again to add them.</p>
+<noscript><p class="note">This page needs JavaScript to open Aurelia. You can also paste the four words from the link into Aurelia’s message box.</p></noscript>
+</main>
+<script>
+(function () {
+  var byId = function (id) { return document.getElementById(id) };
+  function show() {
+    var code = location.hash.slice(1).toLowerCase();
+    var good = /^[a-z]{2,20}(-[a-z]{2,20}){3}$/.test(code);
+    byId("words").hidden = byId("open").hidden = !good;
+    if (good) {
+      byId("title").textContent = "Someone wants to be your friend";
+      byId("words").textContent = code.split("-").join(" ");
+      byId("open").href = "aurelia://friend#" + code;
+      byId("note").textContent = "They accept you from their side. Nothing happened in Aurelia? Yours is older: download the newest one, install it, then come back and press Open in Aurelia.";
+    } else {
+      byId("title").textContent = "This link is missing its words";
+      byId("note").textContent = "Ask your friend to send it again. It ends in four words, like tiny-elephant-dolphin-hat.";
+    }
+  }
+  addEventListener("hashchange", show);
+  show();
+  // Friends are in the Experimental version, so that is the one to get. Without an answer the button opens its release page.
+  var from = "https://github.com/heyaurelia/aurelia-experimental/releases/download/";
+  fetch("https://api.github.com/repos/heyaurelia/aurelia-experimental/releases/latest", { credentials: "omit" })
+    .then(function (answer) { return answer.ok ? answer.json() : null })
+    .then(function (release) {
+      var file = release && (release.assets || []).filter(function (asset) {
+        return /\.exe$/.test(asset.name) && String(asset.browser_download_url).indexOf(from) === 0;
+      })[0];
+      if (file) byId("get").href = file.browser_download_url;
+    })
+    .catch(function () {});
+})();
+
+// The faces move with the springs of the app's own (packages/ui agent-avatar). Each keeps its own time: it blinks, glances
+// and turns to the pointer at its own pace, and every so often one of them jumps.
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // In milliseconds: between blinks, how long a lid stays shut, between glances, before it notices the pointer. Then how
+  // quick its eyes are, how high it jumps, and where it likes to look besides home.
+  var KINDS = [
+    { blinks: [3100, 7400], shut: 80, twice: .1, glances: [3600, 8200], notice: 60, eyes: 14, jump: 40, looks: [[27, -16], [-14, -6], [16, 12]] },
+    { taps: [500, 2600], glances: [6500, 13000], notice: 420, eyes: 9, jump: 26, looks: [[-10, 5], [9, 6]] },
+    { blinks: [4700, 9800], shut: 170, twice: 0, glances: [5200, 10400], notice: 260, eyes: 8, jump: 34, looks: [[18, -14], [-26, 8], [6, 10]] },
+    { blinks: [2300, 6100], shut: 55, twice: .45, glances: [2400, 5600], notice: 0, eyes: 18, jump: 52, looks: [[-6, 20], [20, 10], [-28, -4], [14, -14]] }
+  ];
+  var CROUCH = 190, AIR = 430;
+  var between = function (range) { return range[0] + Math.random() * (range[1] - range[0]) };
+  var spring = function (at) { return { at: at, speed: 0, to: at } };
+  var faces = [].map.call(document.querySelectorAll(".faces .body"), function (body, index) {
+    var home = body.getAttribute("data-look").split(",").map(Number), kind = KINDS[index];
+    return { body: body, look: body.querySelector(".look"), eyes: body.querySelectorAll(".eye"), kind: kind, home: home, glance: home, homeAt: Infinity,
+      x: spring(home[0]), y: spring(home[1]), left: spring(1), right: spring(1), squash: spring(0), lean: spring(0), lids: [], tapAt: 0, jumpAt: -1e9, up: 0, step: 3,
+      nextBlink: kind.blinks ? 400 + between(kind.blinks) * .6 : Infinity, nextTap: kind.taps ? 700 : Infinity, nextGlance: between(kind.glances) * .7 };
+  });
+  var pointer = null, pointedAt = -1e9, last = null, jumper = -1, nextJump = 2600;
+  function move(one, pull, loose, seconds) {
+    one.speed += (-2 * loose * pull * one.speed - pull * pull * (one.at - one.to)) * seconds;
+    one.at += one.speed * seconds;
+  }
+  // An eye is a pill 23 wide and 47 tall. It closes by losing height, its ends round all the way.
+  function shut(eye, open) {
+    var tall = Math.max(4, 47 * open), up = Math.max(0, tall - 23) / 2, across = Math.max(0, 23 - tall) / 2;
+    eye.setAttribute("points", (-across).toFixed(2) + " " + (-up).toFixed(2) + " " + across.toFixed(2) + " " + up.toFixed(2));
+    eye.setAttribute("stroke-width", Math.min(23, tall).toFixed(2));
+  }
+  function jump(now) {
+    var next = Math.floor(Math.random() * (faces.length - (jumper < 0 ? 0 : 1)));
+    if (jumper >= 0 && next >= jumper) next++;
+    jumper = next;
+    faces[next].jumpAt = now; faces[next].step = 0;
+    nextJump = now + between([4800, 9000]);
+    // The one beside it looks up at it, a moment late.
+    var friend = faces[next === 0 ? 1 : next - 1], down = next === 3 ? -14 : -10;
+    friend.nextGlance = now + CROUCH + between([90, 260]);
+    friend.watch = [next === 0 ? -12 : 26, down];
+  }
+  function plan(face, now) {
+    var kind = face.kind;
+    if (now >= face.nextBlink) {
+      face.lids = [[now, .05], [now + 70 + kind.shut, 1.06], [now + 220 + kind.shut, 1]];
+      if (Math.random() < kind.twice) face.lids.push([now + 330 + kind.shut, .05], [now + 420 + kind.shut, 1]);
+      face.nextBlink = now + between(kind.blinks);
+    }
+    while (face.lids.length && now >= face.lids[0][0]) face.left.to = face.lids.shift()[1];
+    if (now >= face.nextTap) { face.tapAt = now; face.nextTap = now + (Math.random() < .4 ? 300 : between(kind.taps)) }
+    if (now >= face.nextGlance) {
+      face.glance = face.watch || kind.looks[Math.floor(Math.random() * kind.looks.length)];
+      face.watch = null;
+      face.homeAt = now + between([650, 1700]);
+      face.nextGlance = face.homeAt + between(kind.glances);
+    }
+    if (now >= face.homeAt) { face.glance = face.home; face.homeAt = Infinity }
+  }
+  // Down to gather, off the ground a little long, and down with a give that settles.
+  function leap(face, now) {
+    var since = now - face.jumpAt, way = face.home[0] > 0 ? 1 : -1;
+    if (face.step === 0) { face.step = 1; face.squash.to = .11; face.lean.to = -way * 1.5 }
+    if (face.step === 1 && since >= CROUCH) { face.step = 2; face.squash.to = -.02; face.squash.speed = -2.2; face.lean.to = way * 3.5 }
+    if (face.step === 2 && since >= CROUCH + AIR) { face.step = 3; face.squash.to = 0; face.squash.speed = 2.7; face.lean.to = 0 }
+    var part = (since - CROUCH) / AIR;
+    face.up = part > 0 && part < 1 ? 4 * part * (1 - part) * face.kind.jump : 0;
+  }
+  function draw(now) {
+    if (last === null) last = now;
+    var seconds = Math.min(50, now - last) / 1000, parts = Math.max(1, Math.ceil(seconds * 240));
+    last = now;
+    if (now >= nextJump) jump(now);
+    faces.forEach(function (face, index) {
+      var kind = face.kind;
+      plan(face, now); leap(face, now);
+      var to = face.glance, seen = now - pointedAt - kind.notice;
+      if (pointer && now - pointer[2] > kind.notice && seen < 2200) {
+        var box = face.body.getBoundingClientRect(), reach = kind.taps ? .35 : 1;
+        var part = function (far) { return Math.max(-1, Math.min(1, far / 260)) };
+        to = [part(pointer[0] - box.left - box.width / 2) * 26 * reach, part(pointer[1] - box.top - box.height / 2) * 20 * reach];
+      }
+      face.x.to = to[0]; face.y.to = to[1] - face.up * .22;
+      for (var i = 0; i < parts; i++) {
+        var time = seconds / parts;
+        move(face.x, kind.eyes, 1, time); move(face.y, kind.eyes, 1, time); move(face.left, 26, 1, time);
+        face.right.to = face.left.at;
+        move(face.right, 55, 1, time);
+        move(face.squash, face.step === 3 ? 21 : 26, face.step === 3 ? .42 : .9, time); move(face.lean, 13, .7, time);
+      }
+      // Squashed from its foot, and as much wider as it is shorter.
+      var tall = 1 - face.squash.at, wide = 1 + face.squash.at * .75;
+      face.body.setAttribute("transform", "translate(0 " + (118 - face.up).toFixed(2) + ") rotate(" + face.lean.at.toFixed(2) + ") scale(" + wide.toFixed(4) + " " + tall.toFixed(4) + ") translate(0 -118)");
+      face.look.setAttribute("transform", "translate(" + face.x.at.toFixed(2) + " " + face.y.at.toFixed(2) + ") rotate(" + ((face.x.at - face.home[0]) * .18).toFixed(2) + ")");
+      if (kind.taps) {
+        var since = (now - face.tapAt) / 230, tap = since > 0 && since < 1 ? Math.pow(Math.sin(Math.PI * since), 2) : 0;
+        face.eyes[0].setAttribute("transform", "translate(" + (tap * .9).toFixed(2) + " 0)");
+        face.eyes[1].setAttribute("transform", "translate(0 " + (tap * 1.8).toFixed(2) + ") scale(" + (1 - tap * .34).toFixed(3) + " 1)");
+      } else { shut(face.eyes[0], face.left.at); shut(face.eyes[1], face.right.at) }
+    });
+    requestAnimationFrame(draw);
+  }
+  addEventListener("pointermove", function (event) {
+    var now = performance.now();
+    // The moment it began to move, so each face notices in its own time.
+    pointer = [event.clientX, event.clientY, pointer && now - pointedAt < 2200 ? pointer[2] : now];
+    pointedAt = now;
+  }, { passive: true });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
